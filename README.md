@@ -22,6 +22,33 @@ positionSizingCalculator.getStopLossPerUnitLoss();
 positionSizingCalculator.getStopLossTotalLoss();
 ```
 
+## Elm version
+
+An idiomatic Elm port of the same calculation lives in
+[`src/PositionCalculator.elm`](src/PositionCalculator.elm), alongside the
+JavaScript implementation. Build it with the Elm compiler using the included
+`elm.json`:
+
+```
+elm make
+```
+
+Instead of throwing on invalid input, `calculate` returns a
+`Result String Position`, and the calculation results are exposed as plain
+functions:
+
+```elm
+import PositionCalculator exposing (calculate, unitsToBuy)
+
+PositionCalculator.calculate 10000 2 "long" 25 24
+    |> Result.map unitsToBuy
+--> Ok 200
+```
+
+The string helpers (`totalTolerableRiskPerTrade`, `stopLossPerUnitLoss`,
+`stopLossTotalLoss`, `total`) return two-decimal strings, matching the original
+`toFixed(2)` formatting.
+
 ## Tests
 ```
 npm test
