@@ -1,0 +1,14 @@
+{
+  "name": "browser-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-only calculator web app (TypeScript compiled to static ES modules, no backend).",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
